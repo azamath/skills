@@ -1,6 +1,6 @@
 ---
 name: code-maintainability
-description: Use when planning, writing, or reviewing code to keep it easy to understand and change safely — naming, declaration order, comments, and doc comments.
+description: Use whenever you write, edit, or review code in any language, even a one-line change, and before you finish any code change. Covers naming, declaration order, and code comments.
 ---
 
 # Code Maintainability
@@ -16,10 +16,17 @@ Rules that keep code easy to understand and change safely. They cover code insid
 
 ## Code comments rules
 
-- **Explain why, not what.** Write intent, trade-offs, constraints, and the reason behind a surprising choice — a workaround, an edge case, a business rule, a link to an issue or spec. Don't paraphrase the code: `// increment i` above `i++` is noise.
-- **Describe only what this code owns.** Document a dependency's behavior in the dependency itself. If this code relies on that behavior, state the reliance, not the behavior.
-- **Prefer code over a comment.** If a comment is needed to explain what the code does, rename, extract a function, or simplify instead. If it states a reliance, enforce it with an assertion, type, or test where possible.
-- **Keep comments true.** A wrong comment is worse than none. Comments change together with the code they describe. A comment that would become false if another file changed belongs to that file: move the fact to its owner or rewrite it as a reliance.
-- **Delete commented-out code.** Version control remembers; dead code left in comments rots and confuses.
-- **Follow the language's doc convention for public API.** Document exported functions, types, constants, and modules with the idiomatic doc-comment format (JSDoc, docstrings, `///`, etc.) — purpose, parameters, and gotchas, not the implementation. Anything exported counts as public, even inside an internal package or monorepo workspace.
-- **Doc-comment members of exported shapes.** A comment on a field, property, or enum member of an exported type or object uses the doc-comment format too, so it surfaces on hover. Plain line comments are for function bodies and non-exported code.
+Delete comments by default. A comment stays only when it fits one of the exceptions below. When it is unclear whether an exception applies, delete the comment.
+
+Exceptions:
+
+- **License or legal headers.**
+- **External constraints.** Non-obvious behavior forced by a dependency, platform, vendor, or protocol this code cannot change. State the reliance, not the dependency's behavior.
+- **Issue or spec links** that explain a constraint the code cannot express.
+- **Public API doc comments.** Doc comments that define the contract of an exported function, type, constant, module, or member of an exported shape, in the language's doc format (JSDoc, docstrings, `///`). Purpose, parameters, and gotchas, not the implementation. Only the contract survives: rationale, history, and walkthroughs inside a doc comment are deleted like any other comment.
+- **Tool directives** such as `prettier-ignore`, `eslint-disable`, `@ts-expect-error`, `swiftlint:disable`, or `# noqa`. They are configuration, not prose; whether they are justified is out of scope here.
+- **Editor navigation markers** such as Xcode's `// MARK:` or `#region`. Keep them short: a section name, not an explanation.
+
+Everything else goes: narration of what the code does, section banners, commented-out code, `TODO`s, and explanations of surprises in our own code. Markers like `IMPORTANT` or `do not remove` earn no pass: the comment stays only if its claim is true today and fits an exception. When a deleted comment explained our own code, the code is unclear: rename, extract, or use a type so it reads without the comment.
+
+A kept comment must be true. A wrong one is deleted or fixed together with the code it describes.
