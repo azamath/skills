@@ -23,7 +23,7 @@ case "${1:-}" in
     rm -f "$list"
     jq -n --arg files "$files" '{
       decision: "block",
-      reason: ("Apply the rules of the engineering:code-maintainability skill to the code you changed this turn in these files. Change only what a rule calls for, keep behavior the same, and update every caller of anything you rename. Skip files that are not source code. Files:\n" + $files)
+      reason: ("Apply the rules of the engineering:code-maintainability skill to the code you changed this turn in these files. Change only what a rule calls for, keep behavior the same, and update every caller of anything you rename. Ignore files that are not application source code, such as docs, Markdown, config, or data; if no file is left, end the turn without mentioning this check. Files:\n" + $files)
     }'
     ;;
   *)
