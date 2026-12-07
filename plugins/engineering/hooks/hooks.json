@@ -1,22 +1,31 @@
 {
   "hooks": {
-    "PostToolUse": [
+    "SessionStart": [
       {
-        "matcher": "Edit|Write|MultiEdit",
         "hooks": [
           {
             "type": "command",
-            "command": "\"${CLAUDE_PLUGIN_ROOT}/hooks/maintainability-cleanup.sh\" track"
+            "command": "\"${CLAUDE_PLUGIN_ROOT}/hooks/maintainability-reminder.sh\" SessionStart"
           }
         ]
       }
     ],
-    "Stop": [
+    "SubagentStart": [
       {
         "hooks": [
           {
             "type": "command",
-            "command": "\"${CLAUDE_PLUGIN_ROOT}/hooks/maintainability-cleanup.sh\" stop"
+            "command": "\"${CLAUDE_PLUGIN_ROOT}/hooks/maintainability-reminder.sh\" SubagentStart"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"${CLAUDE_PLUGIN_ROOT}/hooks/maintainability-reminder.sh\" UserPromptSubmit"
           }
         ]
       }
