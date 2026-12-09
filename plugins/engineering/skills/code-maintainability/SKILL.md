@@ -23,7 +23,11 @@ Exceptions:
 - **License or legal headers.**
 - **External constraints.** Non-obvious behavior forced by a dependency, platform, vendor, or protocol this code cannot change. State the reliance, not the dependency's behavior.
 - **Issue or spec links** that explain a constraint the code cannot express.
-- **Public API doc comments.** Doc comments that define the contract of an exported function, type, constant, module, or member of an exported shape, in the language's doc format (JSDoc, docstrings, `///`). Purpose, parameters, and gotchas, not the implementation. Only the contract survives: rationale, history, and walkthroughs inside a doc comment are deleted like any other comment.
+- **Public API doc comments.** Two conditions, both required:
+  1. **Siblings already have them.** The declaration's siblings (other fields of the same type or schema, other members of the same enum, other exports of the same module) already have doc comments. If none do, delete the comment, even on public API: a change never starts the convention.
+  2. **Code outside relies on it.** Code outside its module or package relies on the declaration: a library's exports, a wire format such as an API request or response schema, a persisted format. A plain `export` alone does not make code public API.
+
+  Use the language's doc format (JSDoc, docstrings, `///`). State what the name and type cannot: meaning, units, defaults, what a missing or null value means. Not the implementation, and not guarantees that only restate logic visible in the same file. Rationale, history, and walkthroughs are deleted. When the comment goes, a fact it held (for example "missing means on") moves into code, such as a default value, a named constant, or a type, or it is lost.
 - **Tool directives** such as `prettier-ignore`, `eslint-disable`, `@ts-expect-error`, `swiftlint:disable`, or `# noqa`. They are configuration, not prose; whether they are justified is out of scope here.
 - **Editor navigation markers** such as Xcode's `// MARK:` or `#region`. Keep them short: a section name, not an explanation.
 
