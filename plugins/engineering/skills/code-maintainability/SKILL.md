@@ -1,18 +1,28 @@
 ---
 name: code-maintainability
-description: Use whenever you write, edit, or review code in any language, even a one-line change, and before you finish any code change. Covers naming, declaration order, and code comments.
+description: Use whenever you write, edit, or review code in any language, even a one-line change, and before you finish any code change. Contains rules that keep code readable and maintainable, and rules for code comments.
 ---
 
 # Code Maintainability
 
-Rules that keep code easy to understand and change safely. They cover code inside a module: lines, functions, and files. How modules relate to each other is out of scope.
+Rules that keep code easy to understand and change safely. They apply to the code a change adds or touches, and may restructure it within a function or file. What a module exposes and what it depends on are out of scope.
 
-## General rules
+## Readability rules
 
 - **Name for intent.** Names should reveal purpose and read naturally. Avoid abbreviations, single letters (outside tight loops), and vague names like `data`, `tmp`, `handle`, `manager`.
 - **Order top-down.** Place the main exported functions and types first, internal helpers after — the reader meets the public surface before the details.
+- **Keep related code together.** Place declarations that serve the same purpose next to each other, within the top-down order, instead of scattering them across the file.
 - **Avoid needless cleverness.** Write the clear version, not the shortest or most impressive one. Optimize only where a real bottleneck justifies the loss in readability.
+- **Keep control flow flat.** Avoid nested ternaries and deeply nested callbacks. Prefer early returns, named intermediate values, and `async`/`await`.
 - **Let tools own formatting.** Defer whitespace, quotes, and line width to the project's formatter and linter. Don't hand-format against them or reformat unrelated lines.
+
+## Simplicity rules
+
+- **Prefer less code.** When a shorter version reads just as clearly — an existing helper, the standard library, fewer steps — use it. Fewer steps, not denser syntax.
+- **Make abstractions earn their place.** Don't add a helper, parameter, option, interface, or generic for a single use. Generalize at the third use, not before.
+- **Leave nothing that does nothing.** Remove no-op variables such as `_unused` and backwards-compatibility shims.
+- **Keep special cases out of unrelated flows.** When a change needs a special case, don't add a conditional to a function whose job is something else. Give the case its own helper, state, or policy. A bolted-on conditional is a design problem, not a nit.
+- **Replace repeated conditionals with a model.** When branches on the same shape repeat, replace them with a typed model or a dispatcher: a table, a map, or a method. A "temporary" branch usually becomes permanent debt.
 
 ## Code comments rules
 
