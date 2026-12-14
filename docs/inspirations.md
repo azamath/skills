@@ -78,10 +78,28 @@
 - скрипт, который отправляет файл провайдеру и перезаписывает оригинал — в git-репозитории откат и так есть
 - Drop "you should", "remember to" — в наших скиллах таких оборотов почти нет; «make sure to» вошло в Cut filler
 
+## mattpocock/skills
+
+### writing-for-agents → writing-agent-instructions
+
+`skills/productivity/writing-for-agents/SKILL.md`, коммит `665a2d0`, проверено 2026-12-14.
+
+Взято:
+
+- Pruning, no-ops → Delete no-ops
+- Leading words → Rewrite shorter, замена пересказа одним словом
+- Negation → State the target, not the ban
+- Steps and completion criteria (clarity, demand) → End each step on a checkable criterion
+
+Не взято:
+
+- single source of truth, environment как кэш, иерархия информации, progressive disclosure, sprawl, когда делить документ — структурные правила, вернуться позже
+- context pointers (правила для description) — пригодится для правила про description в AGENTS.md
+- premature completion и разбиение шагов через сабагента — структурное, вернуться позже
+- SKILL-MECHANICS.md (выбор между вызовом моделью и пользователем, router skills) — про устройство скиллов, а не про текст
+
 ## На будущее
 
 Ещё не изученные скиллы, в которых можно поискать вдохновение:
 
 - garrytan/gstack
-- mattpocock/skills
-- JuliusBrussee/caveman — сжатие прозы; копия есть в ponytail, `benchmarks/arms/caveman-SKILL.md`
