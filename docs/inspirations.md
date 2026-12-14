@@ -30,3 +30,4 @@
 
 - garrytan/gstack
 - mattpocock/skills
+- JuliusBrussee/caveman — сжатие прозы; копия есть в ponytail, `benchmarks/arms/caveman-SKILL.md`
