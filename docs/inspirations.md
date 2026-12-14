@@ -28,13 +28,10 @@
 
 `docs/skill-anatomy.md` (разделы «Writing Principles», «Write the Procedure, Not the Workaround», «Context Efficiency»), `CONTRIBUTING.md` («Skill Quality Bar»), коммит `57d90c8`, проверено 2026-12-14.
 
-Взято:
-
-- Token-conscious → Every line changes behavior
-- Specific over general → Be specific
-
 Не взято:
 
+- Token-conscious — его покрывает Rewrite shorter, а как отдельное правило агенты ссылались на него, чтобы ничего не убирать
+- Specific over general — удлиняет текст и требует знать проект, а скилл про сокращение
 - Cross-Skill References, «don't duplicate content» — структурное правило, требует смотреть соседние скиллы, вернуться позже
 - Write the Procedure, Not the Workaround — требует обоснования, вернуться позже
 - лимиты размера (500 строк, вынос от 100 строк) — наши скиллы далеко от порогов
@@ -42,28 +39,44 @@
 
 ## pstack (cursor-plugins), версия 0.15.51
 
-### technical-writing, no-prose, unslop → writing-agent-instructions
+### technical-writing, no-prose, unslop, ketchup-video → writing-agent-instructions
 
-`skills/technical-writing/SKILL.md`, `skills/no-prose/SKILL.md`, `skills/unslop/SKILL.md`, проверено 2026-12-14.
+`skills/technical-writing/SKILL.md`, `skills/no-prose/SKILL.md`, `skills/unslop/SKILL.md`, `skills/ketchup-video/SKILL.md`, проверено 2026-12-14. technical-writing и unslop написаны для текста, который читают люди, поэтому из них взято только то, что сокращает и инструкции.
 
 Взято:
 
-- technical-writing «Cut every word that does no work», unslop 23 → Cut words that do no work
-- technical-writing «short, everyday word», unslop 8, 31 → Use the plain word
-- technical-writing «Don't pre-announce» → Don't announce
-- unslop 25 → No closing summary
-- unslop 24 → Hedge once at most
-- unslop 30 → Cut adverbs
-- unslop 3 → No trailing "-ing" phrases
-- unslop 9 → No "not just X, but Y"
+- ketchup-video «write the one sentence the user should leave with» → Rewrite shorter
+- technical-writing «Don't pre-announce», unslop 25 → No previews or recaps
+- technical-writing «Cut every word that does no work», unslop 23 → Cut filler
 
 Не взято:
+
+- unslop 24 (одна оговорка) — в инструкциях «usually» и «only if» часто несут условие
+- unslop 3, 8, 9, 30, 31 (хвосты на «-ing», «serves as», «not just X, but Y», наречия) — в трёх прогонах почти ничего не дали
 
 - no-prose, шаг 2.1 (удалять то, что уже закреплено кодом или линтером) — структурное правило, требует читать код проекта, вернуться позже
 - слепой ablation-эксперимент и перевод правил в линты из no-prose — отдельная тяжёлая механика
 - правила структуры предложений (условие перед инструкцией, одна инструкция в предложении, одно имя для вещи) — не сокращают текст, вернуться позже
 - Diátaxis, типографика, тире — стиль документации, а не инструкций
 - остальные пункты unslop — AI-штампы закрывает stop-slop
+
+## JuliusBrussee/caveman
+
+### caveman-compress → writing-agent-instructions
+
+`skills/caveman-compress/SKILL.md`, раздел «Compression Rules», коммит `c5fea1e`, проверено 2026-12-14. Пробный прогон на reviewing-code и code-reviewer сократил их на 15–16 % слов почти целиком за счёт артиклей, без слияния абзацев.
+
+Взято:
+
+- Keep one example where multiple examples show the same pattern → Example only when needed
+- Merge redundant bullets → Merge what repeats
+- Preserve EXACTLY (code, commands, paths, names) → Rewrite shorter, последнее предложение
+
+Не взято:
+
+- выбрасывать артикли и писать обрывками — текст читается телеграфом, а смысл местами плывёт
+- скрипт, который отправляет файл провайдеру и перезаписывает оригинал — в git-репозитории откат и так есть
+- Drop "you should", "remember to" — в наших скиллах таких оборотов почти нет; «make sure to» вошло в Cut filler
 
 ## На будущее
 

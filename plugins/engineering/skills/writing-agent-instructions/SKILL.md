@@ -5,27 +5,26 @@ description: Use whenever you write, edit, or check text that an agent reads as 
 
 # Writing Agent Instructions
 
-Rules that keep agent-facing text short and clear, so every line changes what the agent does. Which skills or agents exist and how they split the work is out of scope.
+Keep agent-facing text short, so every line changes what the agent does. Which skills or agents exist and how they split the work is out of scope.
 
 ## Checking existing text
 
 1. Read the whole text the user named: a file, or every file of a skill or agent.
-2. Go through the rules one by one and check the text against each.
-3. Fix what breaks a rule. Keep the meaning: if a fix would change what the agent does, ask first.
-4. Report each change in one line: the rule and what changed.
+2. Rewrite it shorter, as below.
+3. Go through the rules one by one and fix what still breaks them.
+4. Report each change in one line: "rewrite" or the rule, and what changed.
 
-## Content rules
+Edit without asking. If you doubt that an edit keeps an instruction, leave the text as it is.
 
-- **Every line changes behavior.** If removing a line or section would not change what the agent does, remove it.
-- **Be specific.** Name the action: "Run `npm test`", not "make sure the tests work".
+## Rewrite shorter
 
-## Sentence rules
+The main technique. For each paragraph, step, and bullet, write the shortest version that keeps every instruction, in one sentence if you can. Then add back from the original only what the agent would get wrong without. Keep code, commands, paths, and names exactly as they are.
 
-- **Cut words that do no work.** "In order to" becomes "to". Delete "it is important to note that", "please", "simply", and similar filler.
-- **Use the plain word.** "Use", not "utilize" or "leverage". "Is", not "serves as".
-- **Don't announce.** No "This section describes…" or "The following steps…". Start with the content.
-- **No closing summary.** Don't end a section by restating it.
-- **Hedge once at most.** One "may" or "usually" where it is true; drop "generally", "typically", "it might be worth".
-- **Cut adverbs.** Drop "carefully", "thoroughly", "properly", "clearly". Give the check or the number instead.
-- **No trailing "-ing" phrases.** Cut ", ensuring that…" and ", making sure…" when they add no new instruction.
-- **No "not just X, but Y".** State Y.
+## Rules
+
+- **Example only when needed.** Keep an example only if the rule is unclear without it. Of several examples that show the same thing, keep one.
+- **Reason only for edge cases.** Keep a "why" only if the agent needs it to decide a case the rule does not name.
+- **Name a list once.** Spell out a list in one place, then refer to it by one name, such as "related material".
+- **Merge what repeats.** If two sentences or bullets say the same thing, keep one.
+- **No previews or recaps.** Don't announce what a section or its steps will say, and don't restate it at the end.
+- **Cut filler.** "In order to" becomes "to". Drop "please", "simply", "make sure to", "it is important to note that".
