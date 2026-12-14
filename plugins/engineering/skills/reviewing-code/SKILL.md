@@ -38,6 +38,7 @@ Scope: uncommitted changes, 3 files. Intent: retry failed uploads.
 ## maintainability
 
 1. `src/upload.ts:42` — Name for intent: `doIt` hides that it retries; a reader of `client.doIt()` cannot tell the upload may be sent twice. Also reported by: tests.
+
 ## tests
 
 No findings.
