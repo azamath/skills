@@ -24,9 +24,9 @@ Each lens has a code name; use it everywhere: in the brief, in the report, in `N
    Settle them yourself when the conversation already holds them or a git command or two gives them, such as when the changes were made in this session or the user named uncommitted changes or a commit. Delegate to one general-purpose agent with model `haiku` only when material has to be searched and read, such as a PR that links issues or specs, or an intent that needs the change history to understand. Pass it the user's request and have it return the same four things, or "unclear" for the intent.
 
    If the intent is unclear, ask the user before going on.
-2. **Pick lenses.** Run every lens whose subject is in the scope. For each skipped lens, note a one-line reason.
+2. **Pick lenses.** Run every lens whose subject is in the scope. Put each skipped lens with a one-line reason under the report's `Not checked:`.
 3. **Fan out.** Start one `engineering:code-reviewer` per chosen lens, all in one message, in parallel. Give each only the scope, the diff command, the intent, the material references, and its lens's code name. Do not pass your own reading of the code, the author's reasoning, or a report format: the reviewer sets that.
-4. **Merge.** Wait until every reviewer has finished; say nothing when a single one finishes. Keep each finding as the reviewer wrote it, under its lens. When two lenses report the same problem at the same `file:line`, keep it under the first lens and note the other lens there. Do not add findings, drop findings, or re-judge them.
+4. **Merge.** Wait until every reviewer has finished; say nothing when a single one finishes. Keep each finding as the reviewer wrote it, under its lens. When two lenses report the same problem at the same `file:line`, keep it under the first lens and note the other lens there. Collect every reviewer's `Not checked:` into the report's `Not checked:`. Do not add findings, drop findings, or re-judge them.
 
 ## Report
 
