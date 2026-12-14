@@ -2,9 +2,9 @@
 
 Repository for personal agent skills provided as Claude plugins.
 
-## Sources
+## Inspirations
 
-When a skill borrows from an external source, record it in `docs/sources.md`: the source and its version, what was taken, and what was deliberately left out. 
+When a skill takes inspiration from someone else's skill, record it in `docs/inspirations.md`: the inspiration and its version, what was taken, and what was deliberately left out. 
 
 ## Descriptions
 
