@@ -1,6 +1,6 @@
 ---
 name: separating-thinking-modes
-description: Use when the user brings a software change — a task, feature, fix, refactor, or idea — and wants to know what to think about first, second, third. Sorts open questions into levels (Functionality, Technical design, Delivery) and proposes steps. Does not ask or answer the questions itself.
+description: Use when the user brings a software change — a ticket, task, feature, fix, refactor, or idea — and asks where to begin or what to think about first, e.g. "where do I start?", "what should I think about first?", "С чего начать?", or hands over a ticket ID with such a question.
 ---
 
 # Separating Thinking Modes
