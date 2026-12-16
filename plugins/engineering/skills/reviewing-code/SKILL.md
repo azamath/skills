@@ -12,6 +12,7 @@ Run the review from the main session. Gather once, hand each lens to its own rev
 Refer to each lens by its code name everywhere.
 
 - `maintainability` — source code
+- `architecture` — source code, file and folder layout
 
 ## Steps
 
