@@ -4,7 +4,9 @@ Repository for personal agent skills provided as Claude plugins.
 
 ## Inspirations
 
-When a skill takes inspiration from someone else's skill, record it in `docs/inspirations.md`: the inspiration and its version, what was taken, and what was deliberately left out. 
+When a skill takes inspiration from someone else's skill, record it in `docs/inspirations.md`: the inspiration and its version, what was taken, and what was deliberately left out.
+
+Read an inspiration from its repository clone in `.inspirations/<owner>/<repo>`: clone it there if missing, otherwise `git pull` it to the latest version first. Record its commit as the version.
 
 ## Descriptions
 

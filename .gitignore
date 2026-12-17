@@ -39,3 +39,6 @@ temp/
 
 # Skills linked for local testing
 .claude/skills/*-dev
+
+# Clones of inspiration repositories
+.inspirations/
