@@ -24,6 +24,22 @@
 - «clear module boundaries» — за границей скилла (связи модулей)
 - naming, «clever» tricks — уже были в скилле
 
+### code-review-and-quality → code-correctness
+
+`skills/code-review-and-quality/SKILL.md`, раздел «1. Correctness», коммит `57d90c8`, проверено 2026-12-17.
+
+Взято:
+
+- matches the spec or task requirements → Do every requirement
+- edge cases (null, empty, boundary), off-by-one → Handle edge inputs
+- error paths → Define the failure path
+- race conditions, state inconsistencies → Keep state consistent
+- are the tests testing the right things → Assert behavior
+
+Не взято:
+
+- «Does it pass all tests?» — ревьюер только читает и тесты не запускает
+
 ### skill-anatomy → writing-agent-instructions
 
 `docs/skill-anatomy.md` (разделы «Writing Principles», «Write the Procedure, Not the Workaround», «Context Efficiency»), `CONTRIBUTING.md` («Skill Quality Bar»), коммит `57d90c8`, проверено 2026-12-14.
@@ -110,6 +126,22 @@
 - разбирать строки из базы данных
 - отдельные типы для примитивов с разным смыслом, недопустимые состояния — для будущего топика о модели домена
 
+### principle-fix-root-causes, principle-test-behavior-not-implementation → code-correctness
+
+`skills/principle-fix-root-causes/SKILL.md`, `skills/principle-test-behavior-not-implementation/SKILL.md`, коммит `21fd23b1`, проверено 2026-12-17.
+
+Взято:
+
+- чинить там, где система впервые ошиблась; guard — фикс, только если состояние легитимно → Fix the cause
+- чинить паттерн, а не случай → Fix every instance
+- тест, который проходит при сломанном поведении, ничего не доказывает; ожидаемое значение из требования → Assert behavior
+
+Не взято:
+
+- воспроизвести баг и инструментировать — это отладка, а не ревью
+- тест, который падает при смене внутренностей — это сопровождаемость тестов, а не корректность
+- principle-prove-it-works — проверка запуском, а ревьюер только читает
+
 ## JuliusBrussee/caveman
 
 ### caveman-compress → writing-agent-instructions
@@ -148,6 +180,21 @@
 - premature completion и разбиение шагов через сабагента — структурное, вернуться позже
 - SKILL-MECHANICS.md (выбор между вызовом моделью и пользователем, router skills) — про устройство скиллов, а не про текст
 
+### code-review → code-correctness
+
+`skills/engineering/code-review/SKILL.md`, ось Spec, коммит `61703f8`, проверено 2026-12-17.
+
+Взято:
+
+- missing or partial requirements, цитировать строку спеки → Do every requirement
+- implemented but looks wrong → Do it the way the task says
+- behaviour that wasn't asked for (scope creep) → Add nothing unasked
+
+Не взято:
+
+- поиск спеки в трекере, `docs/`, `specs/` — материал собирает reviewing-code на шаге Gather
+- ось Standards и базовый набор запахов Фаулера — это сопровождаемость и архитектура
+
 ## ponytail, версия 5.2.0
 
 ### ponytail-review → reviewing-code
@@ -163,8 +210,48 @@
 
 - все проверки в одном агенте без изоляции контекста
 
-## На будущее
+### ponytail-review → code-correctness
 
-Ещё не изученные скиллы, в которых можно поискать вдохновение:
+`skills/ponytail-review/SKILL.md`, разделы «Bug», «Risk», «Scale», «Missing test», версия 5.4.0, коммит `c018488`, проверено 2026-12-17.
 
-- garrytan/gstack
+Взято:
+
+- каждой находке нужен конкретный случай «этот вход ведёт к этому неверному результату»
+- empty, zero, last item, rounding, time zones → Handle edge inputs
+- значения чуть ниже и чуть выше каждой границы, сверенные с правилом кода, а не только с примерами задачи → Handle edge inputs
+- caller broken by the change, grep every caller → Keep callers working
+- fix applied in one caller while the shared function stays broken → Fix every instance
+- writes in the wrong order, no transaction → Define the failure path
+- check-then-write races → Keep state consistent
+- risky new logic (branch, parser, money, security, data writes, bug fix) без теста → Test what can break
+
+Не взято:
+
+- безопасность, нагрузка, скорость, lean — отдельные линзы, а не корректность задачи
+- оценка ожидаемой нагрузки из README и деплоя — то же
+
+## garrytan/gstack, версия 1.112.1.0
+
+### review → code-correctness
+
+`review/checklist.md`, `review/sections/plan-completion.md`, `review/sections/edge-case-audit.md`, `review/specialists/state-machines.md`, коммит `8c75edb19`, проверено 2026-12-17.
+
+Взято:
+
+- Completeness Gaps (фича на 80–90 %), plan-completion «code that handles a deliverable is not the deliverable» → Do every requirement
+- plan-completion CHANGED (та же цель другим способом засчитывается) → Do every requirement
+- unintended guard-clause broadening → Add nothing unasked
+- sentinel & edge types (`None`/`null`/`undefined` против falsy) → Handle edge inputs
+- call-ordering invariants (side effects и хуки при раннем возврате и исключении) → Define the failure path
+- Enum & Value Completeness, loosened acceptance → Handle every new value
+- state-machines: виды на общей ветке выглядят покрытыми, когда покрыт один → Test what can break
+- Gate Integrity (удалённый, пропущенный или ослабленный тест, порог, снапшот) → Keep gates honest
+
+Не взято:
+
+- SQL, LLM Output Trust Boundary, Shell Injection, XSS — безопасность, отдельная линза
+- N+1, async/sync, производительность фронтенда — производительность, отдельная линза
+- Time Window Safety — покрыто «time zones» в Handle edge inputs
+- матрица вид × действие с JSON-записями и проверкой скриптом — тяжёлая механика под их инструменты
+- автоисправление очевидных находок, второй ревью через Codex, шкала серьёзности — ревьюер только сообщает и сам задаёт формат
+- проверка файлов в соседних репозиториях и запуск валидаторов из plan-completion — ревьюер только читает этот репозиторий

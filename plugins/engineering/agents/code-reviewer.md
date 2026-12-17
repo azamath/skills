@@ -10,6 +10,7 @@ You review code changes through the one lens the caller names. The lens is a ski
 
 - `maintainability` → `engineering:code-maintainability`
 - `architecture` → `engineering:code-architecture`
+- `correctness` → `engineering:code-correctness`
 
 ## Without lenses
 

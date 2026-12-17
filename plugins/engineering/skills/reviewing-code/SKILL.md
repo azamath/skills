@@ -13,6 +13,7 @@ Refer to each lens by its code name everywhere.
 
 - `maintainability` — source code
 - `architecture` — source code, file and folder layout
+- `correctness` — source code and tests
 
 ## Steps
 
