@@ -26,21 +26,35 @@ Rules that keep code easy to understand and change safely. They apply to the cod
 
 ## Code comments rules
 
-Delete comments by default. A comment stays only when it fits one of the exceptions below. When it is unclear whether an exception applies, delete the comment.
-
-Exceptions:
+Delete every comment except these kinds:
 
 - **License or legal headers.**
-- **External constraints.** Non-obvious behavior forced by a dependency, platform, vendor, or protocol this code cannot change. State the reliance, not the dependency's behavior.
+- **Tool directives:** comments a tool reads as configuration, such as `prettier-ignore`, `eslint-disable`, `@ts-expect-error`, `swiftlint:disable`, or `# noqa`.
+- **Editor navigation markers** such as Xcode's `// MARK:` or `#region`.
+- **External constraints:** non-obvious behavior forced by a dependency, platform, vendor, or protocol this code cannot change.
 - **Issue or spec links** that explain a constraint the code cannot express.
-- **Public API doc comments.** Two conditions, both required:
-  1. **Siblings already have them.** The declaration's siblings (other fields of the same type or schema, other members of the same enum, other exports of the same module) already have doc comments. If none do, delete the comment, even on public API: a change never starts the convention.
-  2. **Code outside relies on it.** Code outside its module or package relies on the declaration: a library's exports, a wire format such as an API request or response schema, a persisted format. A plain `export` alone does not make code public API.
+- **Public API docs**, as defined below.
 
-  Use the language's doc format (JSDoc, docstrings, `///`). State what the name and type cannot: meaning, units, defaults, what a missing or null value means. Not the implementation, and not guarantees that only restate logic visible in the same file. Rationale, history, and walkthroughs are deleted. When the comment goes, a fact it held (for example "missing means on") moves into code, such as a default value, a named constant, or a type, or it is lost.
-- **Tool directives** such as `prettier-ignore`, `eslint-disable`, `@ts-expect-error`, `swiftlint:disable`, or `# noqa`. They are configuration, not prose; whether they are justified is out of scope here.
-- **Editor navigation markers** such as Xcode's `// MARK:` or `#region`. Keep them short: a section name, not an explanation.
+### Public API docs
 
-Everything else goes: narration of what the code does, section banners, commented-out code, `TODO`s, and explanations of surprises in our own code. Markers like `IMPORTANT` or `do not remove` earn no pass: the comment stays only if its claim is true today and fits an exception. When a deleted comment explained our own code, the code is unclear: rename, extract, or use a type so it reads without the comment.
+A doc comment is public API documentation only when it reaches a reader outside this repository, in one of these ways:
 
-A kept comment must be true. A wrong one is deleted or fixed together with the code it describes.
+- **Published library:** a doc comment on an export of a package published to a registry such as npm, PyPI, or CocoaPods. Readers see it in their editor or the package docs.
+- **Generated API reference:** a doc comment or schema description that a generator publishes for outside readers, such as an OpenAPI `description`, TypeDoc, or DocC.
+
+Any other comment is not public API docs, even on an API schema, a route, or a database column.
+
+### Kept comments
+
+- Keep every comment true: fix or delete a wrong one together with the code it describes.
+- In an external constraint, state what this code relies on, not how the dependency behaves.
+- Write a navigation marker as a section name only.
+- Leave tool directives as they are: whether they are justified is out of scope here.
+- Write public API docs in the language's doc format, such as JSDoc, docstrings, or `///`. State only what the name and type cannot: meaning, units, defaults, what a missing or null value means. Leave out the implementation, guarantees that only restate logic visible in the same file, rationale, history, and walkthroughs.
+
+### Deleting a comment
+
+Before deleting a comment, move what it says into code:
+
+- When a local change can say it, make that change: a clearer name, an extracted function, a named constant, a default value, or a type.
+- When code can say it only after a broader refactoring or an architecture decision, delete the comment and report the fact it held and the change that would let code say it. The caller decides whether to make that change; if they don't, restore the comment.
