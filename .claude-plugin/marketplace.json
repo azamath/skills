@@ -22,12 +22,6 @@
       "displayName": "Apple Localization",
       "source": "./plugins/apple-l10n",
       "description": "Write localizable SwiftUI strings and translate Xcode String Catalogs."
-    },
-    {
-      "name": "azamath-support",
-      "displayName": "Azamath Support",
-      "source": "./plugins/support",
-      "description": "Report bugs and improvement ideas for skills from this marketplace."
     }
   ]
 }
