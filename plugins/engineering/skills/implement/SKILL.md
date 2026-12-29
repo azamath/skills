@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Implement
 
-Take one task to reviewed code without the user. Everything the task states is fixed; everything it leaves open is yours to decide.
+Take one task to reviewed code without the user. Before stage 1, read `references/decisions.md`: it says what is yours to decide, what to log, and, after stage 1, when to stop.
 
 ## Stages
 
@@ -25,14 +25,14 @@ Run the stages in order. Architecture and Code each go to a subagent, as describ
 
 Stages hand over through files in one run folder, a new temporary folder outside the repository:
 
-- `task.md` — the task in the user's own words, its links, and the user's answers from stage 1
+- `task.md` — the agreed task: the goal, the requirements with expected results, and links. Only what the user stated or agreed to.
 - `design.md` — the design
 - `test-plan.md` — the test plan
 
 Start one `general-purpose` subagent per delegated stage with this prompt, filling only the slots:
 
 ```markdown
-You run the <stage> stage of `<absolute path of this SKILL.md>`. Read its Decision log and When to stop sections first. Bring questions to me, not the user.
+You do the <stage> stage of a larger task. Read `<absolute path of references/decisions.md>` first. Bring questions to me, not the user.
 Load the skill `<skill>` with the Skill tool and follow it.
 Read: <absolute paths of the stage's input files>
 Produce: <the stage's output>
@@ -43,27 +43,6 @@ Return: your log entries, and what blocked you, if anything.
 - Code: reads all three files, produces the code and the tests in the working copy.
 
 Send follow-up work, such as a failed check from stage 5, to the subagent that did the stage. If the design turns out not to work, send the reason to the Architecture subagent; once it has updated `design.md`, tell the Code subagent to read it again.
-
-## Decision log
-
-Log each choice the task does not state, when you make it, if it:
-
-- adds a dependency;
-- changes stored data or a public interface;
-- adds a module or moves a module boundary;
-- sets behavior the user can see.
-
-Format: `<stage>: <choice> over <alternative>, because <reason>`.
-
-## When to stop
-
-After stage 1, stop only when:
-
-- a requirement cannot be met;
-- going on would break something the task states;
-- a step cannot be undone and reaches beyond the working copy, such as a deploy, a sent message, or a change to shared data.
-
-First finish the requirements that do not depend on it, then ask.
 
 ## Report
 
