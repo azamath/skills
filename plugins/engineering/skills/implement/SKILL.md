@@ -47,6 +47,6 @@ Send follow-up work, such as a failed check from stage 5, to the subagent that d
 ## Report
 
 - **Result:** what changed for the user.
-- **Requirements:** each with its mark from stage 5.
+- **Requirements:** a bullet list, each with its mark from stage 5.
 - **Decision log:** numbered, in full.
 - **Rejected findings:** each with its reason.
