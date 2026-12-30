@@ -12,7 +12,7 @@ Take one task to reviewed code without the user. Before stage 1, read `reference
 
 Run the stages in order. Architecture and Code each go to a subagent, as described in Delegation; the rest run in the main session.
 
-1. **Write down the task.** Write `task.md` from the conversation and the material it links, loading only what you have not read yet. Subagents do not see the conversation. Done when everything the user stated or agreed to is in `task.md` or the linked material, and nothing is in both.
+1. **Prepare.** Write `task.md` from the conversation and the material it links, loading only what you have not read yet. Subagents do not see the conversation. Done when everything the user stated or agreed to is in `task.md` or the linked material, and nothing is in both.
 2. **Architecture**, subagent `engineering:architect`. Done when every line of `architecture.md` answers its heading's question in words, without signatures, columns, queries, tests, or delivery steps. Send it back with the lines that break this.
 3. **Test plan.** Load `engineering:planning-tests` and write the plan to `test-plan.md`. If it needs logic extracted, name that logic in the plan; the Code stage extracts it. Done when every requirement is covered by a case or listed under `Not tested`.
 4. **Code**, subagent → `engineering:code-maintainability`. Done when the code follows `architecture.md` and every test case passes.
