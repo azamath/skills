@@ -1,6 +1,6 @@
 # Decisions
 
-Everything the task states is fixed; everything it leaves open is yours to decide.
+The task is `task.md` and the material it links; where they differ, `task.md` wins. Everything the task states is fixed; everything it leaves open is yours to decide.
 
 ## Decision log
 
