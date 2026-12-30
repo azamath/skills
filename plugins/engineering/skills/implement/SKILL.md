@@ -13,9 +13,9 @@ Take one task to reviewed code without the user. Before stage 1, read `reference
 Run the stages in order. Architecture and Code each go to a subagent, as described in Delegation; the rest run in the main session.
 
 1. **Check the task.** Load the material it links and read the code it touches. Ask in one message about every requirement without an expected result and every conflict between the task and the code. This is the only stage for questions. Done when every requirement has an expected result and no conflict is left, and every line of `task.md` is a link or says something the linked material does not.
-2. **Architecture**, subagent → `engineering:code-architecture`. Done when `design.md` names the files, modules, types, and signatures the change needs.
-3. **Test plan.** Load `engineering:planning-tests` and write the plan to `test-plan.md`. If it needs logic extracted, have the Architecture subagent update `design.md` first. Done when every requirement is covered by a case or listed under `Not tested`.
-4. **Code**, subagent → `engineering:code-maintainability`. Done when the design is implemented and every test case passes.
+2. **Architecture**, subagent `engineering:architect`. Done when every line of `architecture.md` answers its heading's question in words, without signatures, columns, queries, tests, or delivery steps. Send it back with the lines that break this.
+3. **Test plan.** Load `engineering:planning-tests` and write the plan to `test-plan.md`. If it needs logic extracted, name that logic in the plan; the Code stage extracts it. Done when every requirement is covered by a case or listed under `Not tested`.
+4. **Code**, subagent → `engineering:code-maintainability`. Done when the code follows `architecture.md` and every test case passes.
 5. **Verify.** Run the project's tests, type check, and linter, then exercise each requirement in the running product. Mark each one `verified` with what you observed, or `not verified` with the reason.
 6. **Review.** Load `engineering:reviewing-code` and run it with the task's goal as the intent and `task.md` and the material it links as related material. Accept each finding, or reject it with a reason; reject any that contradicts the task. Send the accepted ones to the Code subagent to fix, then repeat stage 5. Run one review round.
 7. **Deliver.** Leave the code uncommitted. If the user asked for a PR, commit to a branch and open one with the report as its description.
@@ -26,24 +26,33 @@ Run the stages in order. Architecture and Code each go to a subagent, as describ
 Stages hand over through files in one run folder, a new temporary folder outside the repository:
 
 - `task.md` — links to the material that holds the task, plus what the user stated or agreed to that the material lacks: requirements, expected results, decisions, limits. Without such material, the whole task.
-- `design.md` — the design
+- `architecture.md` — the architecture
 - `test-plan.md` — the test plan
 
-Start one `general-purpose` subagent per delegated stage with this prompt. Fill the slots and add nothing else:
+Start each subagent with its prompt. Fill the slots and add nothing else.
+
+Architecture, `engineering:architect`:
 
 ```markdown
-You do the <stage> stage of a larger task. Read `<absolute path of references/decisions.md>` first. Bring questions to me, not the user.
-Load the skill `<skill>` with the Skill tool and follow it.
-Read: <absolute paths of the stage's input files>, and the material `task.md` links.
-Produce: <the stage's output, as listed below>
+Task: <absolute path of task.md>
+Related material: <absolute path of references/decisions.md>
+Output path: <absolute path of architecture.md>
+```
+
+Its choices are in `architecture.md`; copy those that `references/decisions.md` asks to log into the decision log.
+
+Code, `general-purpose`:
+
+```markdown
+You do the Code stage of a larger task. Read `<absolute path of references/decisions.md>` first. Bring questions to me, not the user.
+Load the skill `engineering:code-maintainability` with the Skill tool and follow it.
+Read: <absolute paths of task.md, architecture.md, and test-plan.md>, and the material `task.md` links.
+Produce: the code and the tests, in the working copy.
 Done when: <the stage's "Done when", word for word>
 Return: your log entries, and what blocked you, if anything.
 ```
 
-- Architecture: reads `task.md`, produces `design.md` and changes nothing in the repository.
-- Code: reads all three files, produces the code and the tests in the working copy.
-
-Send follow-up work, such as a failed check from stage 5, to the subagent that did the stage. If the design turns out not to work, send the reason to the Architecture subagent; once it has updated `design.md`, tell the Code subagent to read it again.
+Send follow-up work, such as a failed check from stage 5, to the subagent that did the stage. If the architecture turns out not to work, send the reason to the Architecture subagent; once it has updated `architecture.md`, tell the Code subagent to read it again.
 
 ## Report
 
